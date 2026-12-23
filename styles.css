@@ -41,6 +41,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   min-height: 100vh;
   font-family: "Rubik", system-ui, sans-serif;
   line-height: 1.6;
@@ -54,6 +56,7 @@ body {
   z-index: -1;
   width: 100%;
   height: 100%;
+  height: 100lvh;
   background: radial-gradient(
     circle at 50% 38%,
     rgb(47 92 154 / 0.45) 0%,
@@ -117,7 +120,9 @@ a { color: var(--primary); }
 }
 
 .nav-links a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
   font-weight: 500;
@@ -125,6 +130,8 @@ a { color: var(--primary); }
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
+
+.nav-links svg { display: none; width: 24px; height: 24px; fill: currentColor; }
 
 .nav-links a:hover { color: var(--on-background); }
 
@@ -209,6 +216,12 @@ h2 {
   margin: 0;
   color: var(--on-surface-variant);
 }
+
+.card.info h3 { margin-top: 0; }
+
+.how { align-items: center; }
+
+.radar-card { display: grid; place-items: center; }
 
 .card-icon {
   display: grid;
@@ -334,10 +347,99 @@ footer {
 
 footer a { margin: 0 8px; }
 
-@media (max-width: 520px) {
-  .nav { padding-left: 12px; }
-  .nav-links a { padding: 8px 12px; }
-  .hero { padding-top: 48px; }
+/* Phones: the nav becomes a floating bottom tab bar, like the app */
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  .container { width: calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+
+  .nav {
+    position: fixed;
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 50%;
+    width: auto;
+    margin: 0;
+    padding: 6px;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.5);
+  }
+
+  .nav .brand { display: none; }
+
+  .nav-links a {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 88px;
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .nav-links svg { display: block; }
+
+  .hero { padding: calc(40px + env(safe-area-inset-top)) 0 24px; }
+
+  .hero .app-icon { width: 88px; height: 88px; }
+
+  .hero h1 { margin-top: 18px; }
+
+  .hero p { font-size: 1.05rem; }
+
+  .button {
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 52px;
+    margin-top: 24px;
+  }
+
+  section { padding: 24px 0; }
+
+  h2 { margin-bottom: 16px; font-size: 1.5rem; }
+
+  .grid { gap: 12px; }
+
+  .card { padding: 20px; border-radius: 24px; }
+
+  .radar-card { padding: 12px; }
+
+  .radar { width: 168px; height: 168px; }
+
+  .radar .lens svg { width: 36px; height: 36px; }
+
+  /* Compact list-style feature cards: icon beside the text */
+  .card.feature {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 16px;
+    padding: 16px;
+  }
+
+  .card.feature .card-icon {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .card.feature h3 { margin: 0 0 2px; font-size: 1.05rem; }
+
+  .card.feature p { font-size: 0.95rem; line-height: 1.5; }
+
+  .policy { padding: calc(32px + env(safe-area-inset-top)) 0 16px; }
+
+  .policy .card + .card { margin-top: 12px; }
+
+  .policy h2 { font-size: 1.15rem; }
+
+  .policy code { overflow-wrap: anywhere; }
+
+  footer { padding: 16px 0 24px; }
+
+  footer p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; }
+
+  footer a { display: inline-block; margin: 0; padding: 10px 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

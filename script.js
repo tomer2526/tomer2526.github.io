@@ -58,21 +58,25 @@
   }
 
   function resize() {
+    // The canvas is 100lvh tall, so phone address bars showing/hiding don't change its size.
+    const rect = canvas.getBoundingClientRect();
+    if (Math.round(rect.width) === width && Math.round(rect.height) === height) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = Math.round(rect.width);
+    height = Math.round(rect.height);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const reach = Math.hypot(width / 2, height / 2);
-    const steps = Math.ceil(reach / SPACING);
+    const spacing = width < 640 ? 26 : SPACING;
+    const steps = Math.ceil(reach / spacing);
     shapes = [];
     for (let row = -steps; row <= steps; row++) {
-      const shift = row % 2 === 0 ? 0 : SPACING / 2;
+      const shift = row % 2 === 0 ? 0 : spacing / 2;
       for (let col = -steps; col <= steps; col++) {
-        const x = col * SPACING + shift;
-        const y = row * SPACING;
+        const x = col * spacing + shift;
+        const y = row * spacing;
         const distance = Math.hypot(x, y);
         if (distance > reach) continue;
         shapes.push({
@@ -147,9 +151,15 @@
     document.addEventListener("pointerleave", () => {
       pointer = null;
     });
-    window.addEventListener("pointerdown", () => {
+    window.addEventListener("pointerdown", (e) => {
       pulse = performance.now() / 1000;
+      pointer = { x: e.clientX, y: e.clientY };
     });
+    const releaseTouch = (e) => {
+      if (e.pointerType !== "mouse") pointer = null;
+    };
+    window.addEventListener("pointerup", releaseTouch);
+    window.addEventListener("pointercancel", releaseTouch);
   }
 
   resize();
