@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFC – Read, write, and share with a tap</title>
+  <meta name="description" content="NFC for Android: scan NFC tags, write text, links, contacts, and addresses, and share between phones with a tap.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/icon-foreground.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="app-icon" aria-hidden="true"></span>NFC</a>
+    <ul class="nav-links">
+      <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <span class="app-icon" aria-hidden="true"></span>
+      <h1>NFC</h1>
+      <p>Read and write NFC tags, and share text, links, and contacts between phones with a single tap.</p>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.twmrsmy125.NFC">Get it on Google Play</a>
+    </header>
+
+    <section aria-labelledby="scan-title">
+      <div class="grid">
+        <div class="card" style="display:grid;place-items:center">
+          <div class="radar" aria-hidden="true">
+            <span class="wave"></span><span class="wave"></span><span class="wave"></span>
+            <span class="lens"><svg viewBox="0 0 24 24"><path d="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z"/></svg></span>
+          </div>
+        </div>
+        <div>
+          <h2 id="scan-title">How it works</h2>
+          <ol class="steps">
+            <li><div><strong>Open Scan</strong><span>The app starts listening right away.</span></div></li>
+            <li><div><strong>Hold a tag to your phone</strong><span>Touch an NFC tag, or another phone on the Write to tag screen, to the back of your device.</span></div></li>
+            <li><div><strong>See what's inside</strong><span>Links, addresses, contacts, and text appear as cards with quick actions.</span></div></li>
+            <li><div><strong>Write your own</strong><span>Switch to Write to tag, enter content, and tap a writable tag or a phone.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">Features</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z"/></svg></span>
+          <h3>Scan tags</h3>
+          <p>Read text and link records, the tag ID, and supported NFC technologies.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5,4v3h5v12h3V7h5V4H2.5zM21.5,9h-9v3h3v7h3v-7h3V9z"/></svg></span>
+          <h3>Write tags</h3>
+          <p>Write text, links, email addresses, places, or contacts to writable NFC tags.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01,21L23,12L2.01,3L2,10L17,12L2,14Z"/></svg></span>
+          <h3>Phone to phone</h3>
+          <p>Send short text or a contact to another Android phone just by touching them together.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9,12c0,-1.71 1.39,-3.1 3.1,-3.1h4V7H7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h4v-1.9H7c-1.71,0 -3.1,-1.39 -3.1,-3.1zM8,13h8v-2H8v2zM17,7h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1s-1.39,3.1 -3.1,3.1h-4V17h4c2.76,0 5,-2.24 5,-5s-2.24,-5 -5,-5z"/></svg></span>
+          <h3>Link previews</h3>
+          <p>Website links open in a quick in-app preview, and app links offer an Open in app button.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z"/></svg></span>
+          <h3>Maps and contacts</h3>
+          <p>Addresses show an inline map, and contacts can be opened in your contacts app — nothing is saved automatically.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 2c0-3.31-2.69-6-6-6s-6 2.69-6 6c0 2.22 1.21 4.15 3 5.19l1-1.74c-1.19-.7-2-1.97-2-3.45 0-2.21 1.790-4 4-4s4 1.79 4 4c0 1.48-.81 2.75-2 3.45l1 1.74c1.79-1.04 3-2.970 3-5.19zM12 3C6.48 3 2 7.48 2 13c0 3.7 2.01 6.92 4.99 8.65l1-1.73C5.61 18.530 4 15.96 4 13c0-4.42 3.58-8 8-8s8 3.58 8 8c0 2.96-1.61 5.53-4 6.92l1 1.73c2.99-1.73 5-4.95 5-8.65 0-5.52-4.48-10-10-10z"/></svg></span>
+          <h3>Longer text with Nearby</h3>
+          <p>When text is too long for an NFC tap, send it with Nearby — touch phones to start the transfer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Good to know</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin-top:0">Requirements</h3>
+          <p>Android 7.0 or later. Scanning, writing, and phone-to-phone taps need NFC hardware. Nearby transfers also need Bluetooth and Google Play services.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">12 languages</h3>
+          <p>English, Arabic, Chinese, French, German, Hebrew, Hindi, Japanese, Korean, Portuguese, Russian, and Spanish.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span data-year>2026</span> Tomer Shami · <a href="privacy.html">Privacy policy</a> · <a href="mailto:pointapps20@gmail.com">Contact</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
